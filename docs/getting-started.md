@@ -5,8 +5,8 @@ This guide walks you through adding Forge to an existing ASP.NET Core API in fiv
 ## 1. Install
 
 ```pwsh
-dotnet add package Forge.AspNetCore
-dotnet add package Forge.Validation   # if you want FluentValidation auto-wiring
+dotnet add package Narch.Forge.AspNetCore
+dotnet add package Narch.Forge.Validation   # if you want FluentValidation auto-wiring
 ```
 
 Both packages require `net10.0` or `net8.0`.

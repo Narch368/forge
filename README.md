@@ -2,24 +2,31 @@
 
 > *Forge beautiful ASP.NET Core APIs.*
 
+[![CI](https://github.com/Narch368/forge/actions/workflows/ci.yml/badge.svg)](https://github.com/Narch368/forge/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
+[![.NET](https://img.shields.io/badge/.NET-10.0%20%7C%208.0-512BD4)](https://dotnet.microsoft.com/)
+[![C#](https://img.shields.io/badge/C%23-13-239120)](https://learn.microsoft.com/dotnet/csharp/)
+
 `Forge` is an opinionated foundation library family for ASP.NET Core Web APIs. Drop one NuGet, call `AddForge()`, and your API has consistent responses, RFC 7807 errors, validation, pagination, correlation IDs, and structured logging — with full IntelliSense and zero boilerplate.
 
 ## Packages (v1.0)
 
-| Package | Purpose |
-|---|---|
-| `Forge` | Core types: `Result`, `Result<T>`, `Error`, `ApiResponse<T>`, `PagedResult<T>`. No ASP.NET dependency. |
-| `Forge.Abstractions` | Interfaces & contracts only (currently `IRequestContext`). |
-| `Forge.AspNetCore` | ASP.NET Core middleware, filters, ProblemDetails handler, builder, registration extensions. |
-| `Forge.Validation` | FluentValidation integration with automatic 422 envelopes. |
+| Package | Version | Purpose |
+|---|---|---|
+| `Narch.Forge` | [![NuGet](https://img.shields.io/nuget/v/Narch.Forge.svg?label=)](https://www.nuget.org/packages/Narch.Forge) | Core types: `Result`, `Result<T>`, `Error`, `ApiResponse<T>`, `PagedResult<T>`. No ASP.NET dependency. |
+| `Narch.Forge.Abstractions` | [![NuGet](https://img.shields.io/nuget/v/Narch.Forge.Abstractions.svg?label=)](https://www.nuget.org/packages/Narch.Forge.Abstractions) | Interfaces & contracts only (currently `IRequestContext`). |
+| `Narch.Forge.AspNetCore` | [![NuGet](https://img.shields.io/nuget/v/Narch.Forge.AspNetCore.svg?label=)](https://www.nuget.org/packages/Narch.Forge.AspNetCore) | ASP.NET Core middleware, filters, ProblemDetails handler, builder, registration extensions. |
+| `Narch.Forge.Validation` | [![NuGet](https://img.shields.io/nuget/v/Narch.Forge.Validation.svg?label=)](https://www.nuget.org/packages/Narch.Forge.Validation) | FluentValidation integration with automatic 422 envelopes. |
+
+Namespaces and types remain under the `Forge.*` family — only the published NuGet IDs are prefixed with `Narch.`.
 
 Target frameworks: `net10.0` (primary, LTS) and `net8.0` (compat, dropped in v2).
 
 ## Install
 
 ```pwsh
-dotnet add package Forge.AspNetCore
-dotnet add package Forge.Validation   # optional
+dotnet add package Narch.Forge.AspNetCore
+dotnet add package Narch.Forge.Validation   # optional
 ```
 
 Packages are published to [nuget.org](https://www.nuget.org/).

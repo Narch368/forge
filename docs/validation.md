@@ -5,7 +5,7 @@
 ## Install
 
 ```pwsh
-dotnet add package Forge.Validation
+dotnet add package Narch.Forge.Validation
 ```
 
 ## Register validators

@@ -5,8 +5,8 @@ This guide shows how to convert an existing minimal API project to Forge. Each s
 ## Step 1 — Add the packages and `AddForge()`
 
 ```pwsh
-dotnet add package Forge.AspNetCore
-dotnet add package Forge.Validation
+dotnet add package Narch.Forge.AspNetCore
+dotnet add package Narch.Forge.Validation
 ```
 
 ```diff

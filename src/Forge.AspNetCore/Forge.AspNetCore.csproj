@@ -4,7 +4,7 @@
     <RootNamespace>Forge.AspNetCore</RootNamespace>
     <AssemblyName>Forge.AspNetCore</AssemblyName>
     <IsPackable>true</IsPackable>
-    <PackageId>Forge.AspNetCore</PackageId>
+    <PackageId>Narch.Forge.AspNetCore</PackageId>
     <Description>ASP.NET Core middleware, filters, ProblemDetails handler, and fluent registration for Forge.</Description>
   </PropertyGroup>
 

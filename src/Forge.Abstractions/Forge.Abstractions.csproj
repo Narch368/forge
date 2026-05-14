@@ -4,7 +4,7 @@
     <RootNamespace>Forge</RootNamespace>
     <AssemblyName>Forge.Abstractions</AssemblyName>
     <IsPackable>true</IsPackable>
-    <PackageId>Forge.Abstractions</PackageId>
+    <PackageId>Narch.Forge.Abstractions</PackageId>
     <Description>Forge interfaces and contracts. Depended on by downstream packages without dragging in the full Forge implementation.</Description>
   </PropertyGroup>
 

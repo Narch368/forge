@@ -4,7 +4,7 @@
     <RootNamespace>Forge.Validation</RootNamespace>
     <AssemblyName>Forge.Validation</AssemblyName>
     <IsPackable>true</IsPackable>
-    <PackageId>Forge.Validation</PackageId>
+    <PackageId>Narch.Forge.Validation</PackageId>
     <Description>FluentValidation integration for Forge: automatic validation filter and assembly-scan registration.</Description>
   </PropertyGroup>
 
