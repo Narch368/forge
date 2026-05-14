@@ -1,0 +1,96 @@
+root = true
+
+[*]
+indent_style = space
+charset = utf-8
+end_of_line = lf
+trim_trailing_whitespace = true
+insert_final_newline = true
+
+[*.{cs,csx}]
+indent_size = 4
+tab_width = 4
+
+# File-scoped namespaces
+csharp_style_namespace_declarations = file_scoped:error
+
+# Allman braces everywhere
+csharp_new_line_before_open_brace = all
+csharp_new_line_before_else = true
+csharp_new_line_before_catch = true
+csharp_new_line_before_finally = true
+
+# var
+csharp_style_var_for_built_in_types = false:warning
+csharp_style_var_when_type_is_apparent = true:warning
+csharp_style_var_elsewhere = false:warning
+
+# this. qualification
+dotnet_style_qualification_for_field = false:warning
+dotnet_style_qualification_for_property = false:warning
+dotnet_style_qualification_for_method = false:warning
+dotnet_style_qualification_for_event = false:warning
+
+# Modern features
+csharp_style_expression_bodied_methods = when_on_single_line:silent
+csharp_style_expression_bodied_properties = when_on_single_line:warning
+csharp_style_prefer_primary_constructors = true:warning
+csharp_prefer_static_local_function = true:warning
+
+# Naming
+dotnet_naming_rule.interfaces_must_start_with_i.severity = error
+dotnet_naming_rule.interfaces_must_start_with_i.symbols = interface_symbols
+dotnet_naming_rule.interfaces_must_start_with_i.style = interface_style
+dotnet_naming_symbols.interface_symbols.applicable_kinds = interface
+dotnet_naming_style.interface_style.required_prefix = I
+dotnet_naming_style.interface_style.capitalization = pascal_case
+
+# Documentation - every public symbol must have XML doc
+dotnet_diagnostic.CS1591.severity = error      # Missing XML comment for publicly visible type or member
+dotnet_diagnostic.SA1600.severity = error      # Elements should be documented
+dotnet_diagnostic.SA1601.severity = error      # Partial elements should be documented
+dotnet_diagnostic.SA1602.severity = error      # Enumeration items should be documented
+
+# StyleCop tweaks
+dotnet_diagnostic.SA1101.severity = none       # Prefix local calls with 'this' - disabled, prefer no qualification
+dotnet_diagnostic.SA1200.severity = none       # Using inside namespace - using "outside" via setting above
+dotnet_diagnostic.SA1633.severity = none       # File header - not required
+dotnet_diagnostic.SA1309.severity = none       # Field names must not begin with underscore - allowed
+dotnet_diagnostic.SA1413.severity = none       # Use trailing comma in initializers - optional
+
+# Specific high-value rules elevated to error
+dotnet_diagnostic.CA1062.severity = error      # Validate arguments of public methods
+dotnet_diagnostic.CA2007.severity = none       # ConfigureAwait - irrelevant for ASP.NET Core
+dotnet_diagnostic.CA1812.severity = none       # Avoid uninstantiated internal classes - false-positives in DI
+
+# Spec-driven suppressions (justifications per §4.3 of Forge-Implementation-Plan.md)
+dotnet_diagnostic.CA1000.severity = none       # Generic-static factories (Result<T>.Success/Failure, ApiResponse<T>.Ok/Fail, PagedResult<T>.Empty) are the canonical creation API per §9 - the design intent.
+dotnet_diagnostic.CA1716.severity = none       # 'Error' is the canonical Forge type name per §9.1; the VB.NET reserved-word conflict is acceptable for a C#-only codebase.
+dotnet_diagnostic.CA1848.severity = none       # LoggerMessage source-generated delegates are a perf optimization; string templates are acceptable for v1.0 (revisit in v1.x).
+
+# Test projects relax some rules — tests are internal, naming and style differ
+[tests/**/*.cs]
+dotnet_diagnostic.SA1600.severity = none       # Elements should be documented
+dotnet_diagnostic.SA1602.severity = none       # Enumeration items should be documented
+dotnet_diagnostic.SA1201.severity = none       # element ordering (method-after-class etc.)
+dotnet_diagnostic.SA1202.severity = none       # public/private ordering
+dotnet_diagnostic.CS1591.severity = none       # Missing XML comment
+dotnet_diagnostic.CA1707.severity = none       # Underscores allowed in test method names
+dotnet_diagnostic.CA1062.severity = none       # Param-null validation not required in test bodies
+dotnet_diagnostic.CA1869.severity = none       # Caching JsonSerializerOptions is a perf nit, not relevant in tests
+dotnet_diagnostic.CA2201.severity = none       # Use generic Exception in tests when type doesn't matter
+dotnet_diagnostic.IDE0007.severity = none      # Test code may use either var or explicit
+dotnet_diagnostic.IDE0008.severity = none
+dotnet_diagnostic.IDE0290.severity = none      # Primary constructors optional in tests
+dotnet_diagnostic.MA0004.severity = none       # ConfigureAwait noise in test code
+dotnet_diagnostic.MA0002.severity = none       # Explicit IEqualityComparer not required in test fixtures
+
+# Sample apps relax documentation + style rules — they're for human reading, not as library surface
+[samples/**/*.cs]
+dotnet_diagnostic.SA1600.severity = none       # Elements should be documented
+dotnet_diagnostic.SA1601.severity = none       # Partial elements should be documented
+dotnet_diagnostic.CS1591.severity = none       # Missing XML comment
+dotnet_diagnostic.IDE0007.severity = none      # var vs explicit
+dotnet_diagnostic.IDE0008.severity = none
+dotnet_diagnostic.CA1062.severity = none       # Param null checks not required in sample demo code
+dotnet_diagnostic.CA1812.severity = none       # Unused internal classes (Program is auto-generated)

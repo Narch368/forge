@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>Forge.Validation</RootNamespace>
+    <AssemblyName>Forge.Validation</AssemblyName>
+    <IsPackable>true</IsPackable>
+    <PackageId>Forge.Validation</PackageId>
+    <Description>FluentValidation integration for Forge: automatic validation filter and assembly-scan registration.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="FluentValidation" />
+    <PackageReference Include="FluentValidation.DependencyInjectionExtensions" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Forge.AspNetCore\Forge.AspNetCore.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Forge.Validation.Tests" />
+  </ItemGroup>
+
+</Project>

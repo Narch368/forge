@@ -1,0 +1,85 @@
+name: release
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+jobs:
+  pack-and-publish:
+    name: pack + publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    # Required for NuGet Trusted Publishing — the workflow exchanges a short-lived
+    # OIDC token for a temporary NuGet API key. No long-lived secret to manage.
+    # See https://learn.microsoft.com/nuget/nuget-org/trusted-publishing
+    permissions:
+      id-token: write
+      contents: read
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+
+      - name: Derive version
+        id: version
+        run: |
+          TAG=${GITHUB_REF_NAME#v}
+          echo "version=$TAG" >> "$GITHUB_OUTPUT"
+
+      - name: Restore
+        run: dotnet restore
+
+      - name: Build
+        run: dotnet build --configuration Release --no-restore /p:Version=${{ steps.version.outputs.version }}
+
+      - name: Test
+        run: dotnet test --configuration Release --no-build --logger "trx;LogFileName=test-results.trx"
+
+      - name: Pack
+        run: |
+          dotnet pack src/Forge/Forge.csproj \
+            --configuration Release --no-build \
+            --output ./artifacts /p:Version=${{ steps.version.outputs.version }}
+          dotnet pack src/Forge.Abstractions/Forge.Abstractions.csproj \
+            --configuration Release --no-build \
+            --output ./artifacts /p:Version=${{ steps.version.outputs.version }}
+          dotnet pack src/Forge.AspNetCore/Forge.AspNetCore.csproj \
+            --configuration Release --no-build \
+            --output ./artifacts /p:Version=${{ steps.version.outputs.version }}
+          dotnet pack src/Forge.Validation/Forge.Validation.csproj \
+            --configuration Release --no-build \
+            --output ./artifacts /p:Version=${{ steps.version.outputs.version }}
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: nupkgs
+          path: artifacts/**/*
+
+      # Exchange the workflow's OIDC token for a short-lived NuGet API key.
+      # Requires a Trusted Publisher Policy registered on nuget.org for this repo + workflow.
+      - name: Authenticate with NuGet (Trusted Publishing)
+        id: nuget-login
+        uses: NuGet/login@v1
+        with:
+          user: ${{ vars.NUGET_USER }}
+
+      - name: Publish to nuget.org
+        run: |
+          for pkg in artifacts/*.nupkg; do
+            dotnet nuget push "$pkg" \
+              --source https://api.nuget.org/v3/index.json \
+              --api-key "${{ steps.nuget-login.outputs.NUGET_API_KEY }}" \
+              --skip-duplicate
+          done

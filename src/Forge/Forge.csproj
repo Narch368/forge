@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>Forge</RootNamespace>
+    <AssemblyName>Forge</AssemblyName>
+    <IsPackable>true</IsPackable>
+    <PackageId>Forge</PackageId>
+    <Description>Forge core: result/response types and pagination. No ASP.NET dependency.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Forge.Abstractions\Forge.Abstractions.csproj" />
+  </ItemGroup>
+
+</Project>

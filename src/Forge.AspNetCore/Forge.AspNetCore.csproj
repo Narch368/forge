@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>Forge.AspNetCore</RootNamespace>
+    <AssemblyName>Forge.AspNetCore</AssemblyName>
+    <IsPackable>true</IsPackable>
+    <PackageId>Forge.AspNetCore</PackageId>
+    <Description>ASP.NET Core middleware, filters, ProblemDetails handler, and fluent registration for Forge.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Forge.Abstractions\Forge.Abstractions.csproj" />
+    <ProjectReference Include="..\Forge\Forge.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Forge.AspNetCore.Tests" />
+  </ItemGroup>
+
+</Project>
